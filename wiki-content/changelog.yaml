@@ -1,0 +1,15 @@
+# Authored changelog for pipeline-orchestrator, consumed by the shared wiki
+# generator's changelog extractor. Newest first.
+
+- date: "2026-07-29"
+  changed:
+    - "Documentation moved from the bespoke VitePress site to the shared agent-ops wiki generator: authored feature pages, CI/CD, Dependencies & Integrations, the README guide, and this changelog."
+  fixed:
+    - "Docs deploy now publishes the generated site to GitHub Pages under the /pipeline-orchestrator/ project base path."
+
+- date: "2026-07-08"
+  added:
+    - "Config-driven pipeline registry (pipelines.yaml) with the PipelineHandler interface."
+    - "Shipped dev-ticket-pipeline handler: issue → plan → approve → implement → PR → quality gate."
+    - "Trigger surfaces: GitHub label, @mention, HTTP API, and chat/MCP command."
+    - "Published to npm as @heyitschloe/pipeline-orchestrator."

@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::@modelcontextprotocol/sdk",
+    "name": "@modelcontextprotocol/sdk",
+    "version": "^1.9.0",
+    "kind": "dependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "38840b6bb190e2a00371aa3a368d3bd6cd2fd859"
+  },
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::express",
+    "name": "express",
+    "version": "^4.19.2",
+    "kind": "dependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "c9a270b9cfdb759f8de3036bcd018b3e9d26f3c9"
+  },
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::jsonwebtoken",
+    "name": "jsonwebtoken",
+    "version": "^9.0.2",
+    "kind": "dependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "87351749bcb532f1964c2bbe443d6a81d9978f9d"
+  },
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::yaml",
+    "name": "yaml",
+    "version": "^2.5.0",
+    "kind": "dependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "40af6a027213a777f63c2093d6de76ebd33259ce"
+  },
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::zod",
+    "name": "zod",
+    "version": "^3.23.8",
+    "kind": "dependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "a4df51c384906361977b9df587163466cb70b6a5"
+  },
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::@types/express",
+    "name": "@types/express",
+    "version": "^4.17.21",
+    "kind": "devDependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "7d9e6fa153a3dfd04630b663bcd8309471db0031"
+  },
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::@types/jsonwebtoken",
+    "name": "@types/jsonwebtoken",
+    "version": "^9.0.6",
+    "kind": "devDependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "ecad29d8242d17aa67b5f8727fcb104a05f068f7"
+  },
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::@types/node",
+    "name": "@types/node",
+    "version": "^20.14.0",
+    "kind": "devDependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "9f3c6f40bdbe1ef0a6e969a346786cee2b3a146a"
+  },
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::tsx",
+    "name": "tsx",
+    "version": "^4.16.0",
+    "kind": "devDependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "2e8047c3ac14d26673038e1038b47453ed2e3903"
+  },
+  {
+    "slug": "@heyitschloe/pipeline-orchestrator::typescript",
+    "name": "typescript",
+    "version": "^5.5.0",
+    "kind": "devDependency",
+    "component": "@heyitschloe/pipeline-orchestrator",
+    "packageFile": "package.json",
+    "_sourceHash": "d9e110ed0a3b3b4b028b399be3bc9544518c56d5"
+  }
+]

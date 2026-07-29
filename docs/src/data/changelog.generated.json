@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "2026-07-29",
+    "date": "2026-07-29",
+    "added": [],
+    "changed": [
+      "Documentation moved from the bespoke VitePress site to the shared agent-ops wiki generator: authored feature pages, CI/CD, Dependencies & Integrations, the README guide, and this changelog."
+    ],
+    "fixed": [
+      "Docs deploy now publishes the generated site to GitHub Pages under the /pipeline-orchestrator/ project base path."
+    ],
+    "_sourceHash": "26a82b1ccdf98886fa152b368e02f3e702eaeba3"
+  },
+  {
+    "slug": "2026-07-08",
+    "date": "2026-07-08",
+    "added": [
+      "Config-driven pipeline registry (pipelines.yaml) with the PipelineHandler interface.",
+      "Shipped dev-ticket-pipeline handler: issue → plan → approve → implement → PR → quality gate.",
+      "Trigger surfaces: GitHub label, @mention, HTTP API, and chat/MCP command.",
+      "Published to npm as @heyitschloe/pipeline-orchestrator."
+    ],
+    "changed": [],
+    "fixed": [],
+    "_sourceHash": "2da65aed6ae1f1604fa3a450885cb43cede4ef19"
+  }
+]

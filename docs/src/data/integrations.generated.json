@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "github-app",
+    "name": "GitHub App",
+    "kind": "github-app",
+    "summary": "The engine runs as a self-hosted GitHub App — it reads issues/labels/comments and dispatches pipeline runs as that App. Every deployment registers its own App.",
+    "auth": "GitHub App JWT exchanged for an installation token (App ID + private key + installation ID); incoming webhooks verified against the webhook secret.",
+    "url": "",
+    "notes": [
+      {
+        "kind": "note",
+        "body": "Auth lives in src/auth.ts and src/integrations/github.ts; there is no shared hosted instance — you register your own App."
+      }
+    ],
+    "_sourceHash": "1f7bd5779867f488be49175c66c693ab53878047"
+  },
+  {
+    "slug": "github-actions",
+    "name": "GitHub Actions",
+    "kind": "ci",
+    "summary": "The shipped dev-ticket pipeline executes work by dispatching the target repo's own reusable workflow (dev-pipeline-reusable.yml) rather than running the work itself.",
+    "auth": "",
+    "url": "",
+    "notes": [],
+    "_sourceHash": "a555c3921601065625860ae04385c94240da87b4"
+  },
+  {
+    "slug": "mcp",
+    "name": "Model Context Protocol (MCP)",
+    "kind": "protocol",
+    "summary": "The engine exposes an MCP server so a chat/agent client can list and invoke registered pipelines as tools.",
+    "auth": "Built on @modelcontextprotocol/sdk.",
+    "url": "",
+    "notes": [],
+    "_sourceHash": "b7368cb31d013dd4a9d58518cfa93d14635b4b93"
+  }
+]
