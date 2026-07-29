@@ -40,6 +40,7 @@
     "typescript": "^5.5.0"
   },
   "license": "MIT",
+  "homepage": "https://heyitschloe.github.io/pipeline-orchestrator/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/HeyItsChloe/pipeline-orchestrator.git"
