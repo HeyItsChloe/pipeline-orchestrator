@@ -1,0 +1,186 @@
+[
+  {
+    "slug": "deploy-docs",
+    "title": "deploy-docs",
+    "file": ".github/workflows/deploy-docs.yml",
+    "trigger": "push (branches: [main], paths: [docs/**])  ·  workflow_dispatch",
+    "description": "Builds the generated wiki site in docs/ and publishes it to GitHub Pages.\nThe site is produced by the shared wiki generator (agent-ops issue #286);\nthis workflow only builds the committed output and deploys it. Replaces\nthe former VitePress docs-site.yml.",
+    "jobs": [
+      {
+        "name": "build",
+        "runsOn": "ubuntu-latest",
+        "steps": [
+          {
+            "name": "actions/checkout@v4",
+            "detail": "uses: actions/checkout@v4"
+          },
+          {
+            "name": "actions/setup-node@v4",
+            "detail": "uses: actions/setup-node@v4"
+          },
+          {
+            "name": "npm ci",
+            "detail": "run: npm ci"
+          },
+          {
+            "name": "npm run build",
+            "detail": "run: npm run build"
+          },
+          {
+            "name": "actions/configure-pages@v5",
+            "detail": "uses: actions/configure-pages@v5"
+          },
+          {
+            "name": "actions/upload-pages-artifact@v3",
+            "detail": "uses: actions/upload-pages-artifact@v3"
+          }
+        ]
+      },
+      {
+        "name": "deploy",
+        "runsOn": "ubuntu-latest",
+        "steps": [
+          {
+            "name": "actions/deploy-pages@v4",
+            "detail": "uses: actions/deploy-pages@v4"
+          }
+        ]
+      }
+    ],
+    "_sourceHash": "a0aac0f5950c38b2fa8562c6c5444fe4201bd528"
+  },
+  {
+    "slug": "dev-pipeline-reusable",
+    "title": "dev-pipeline-reusable",
+    "file": ".github/workflows/dev-pipeline-reusable.yml",
+    "trigger": "workflow_call",
+    "description": "The dev-ticket-pipeline handler's actual CI logic lives here, once,\ncentrally — each managed repo keeps only a thin caller workflow (see\ntemplates/dev-pipeline-caller.yml, or the auto-generated one from the\nscaffold_pipeline tool) that passes its own registry values.\n\nGeneric across deployments: skills_repo_* identify whichever control repo\nholds skills for THIS deployment (your own agent-ops, or any self-hoster's\nequivalent) — nothing here hardcodes a specific owner/repo.",
+    "jobs": [
+      {
+        "name": "plan",
+        "runsOn": "ubuntu-latest",
+        "steps": [
+          {
+            "name": "actions/checkout@v4",
+            "detail": "uses: actions/checkout@v4"
+          },
+          {
+            "name": "List repo-local skills",
+            "detail": "run: MATCHES=()"
+          },
+          {
+            "name": "actions/create-github-app-token@v1",
+            "detail": "uses: actions/create-github-app-token@v1"
+          },
+          {
+            "name": "actions/create-github-app-token@v1",
+            "detail": "uses: actions/create-github-app-token@v1"
+          },
+          {
+            "name": "actions/checkout@v4",
+            "detail": "uses: actions/checkout@v4"
+          },
+          {
+            "name": "Exclude .skills-repo from git",
+            "detail": "run: echo \".skills-repo/\" >> .git/info/exclude"
+          },
+          {
+            "name": "Match shared skills",
+            "detail": "run: IFS=',' read -ra LANGS <<< \"$PROJECT_LANGUAGE\""
+          },
+          {
+            "name": "anthropics/claude-code-action@v1",
+            "detail": "uses: anthropics/claude-code-action@v1"
+          }
+        ]
+      },
+      {
+        "name": "implement",
+        "runsOn": "ubuntu-latest",
+        "steps": [
+          {
+            "name": "actions/checkout@v4",
+            "detail": "uses: actions/checkout@v4"
+          },
+          {
+            "name": "List repo-local skills",
+            "detail": "run: MATCHES=()"
+          },
+          {
+            "name": "actions/create-github-app-token@v1",
+            "detail": "uses: actions/create-github-app-token@v1"
+          },
+          {
+            "name": "actions/create-github-app-token@v1",
+            "detail": "uses: actions/create-github-app-token@v1"
+          },
+          {
+            "name": "actions/checkout@v4",
+            "detail": "uses: actions/checkout@v4"
+          },
+          {
+            "name": "Exclude .skills-repo from git",
+            "detail": "run: echo \".skills-repo/\" >> .git/info/exclude"
+          },
+          {
+            "name": "Match shared skills",
+            "detail": "run: IFS=',' read -ra LANGS <<< \"$PROJECT_LANGUAGE\""
+          },
+          {
+            "name": "Compute branch name",
+            "detail": "run: echo \"name=claude/issue-${{ github.event.issue.number || github.event.client_payload.issue_number }}-${{ github.run_id }"
+          },
+          {
+            "name": "anthropics/claude-code-action@v1",
+            "detail": "uses: anthropics/claude-code-action@v1"
+          },
+          {
+            "name": "Qodo coverage gate",
+            "detail": "uses: qodo-ai/qodo-ci/.github/actions/qodo-cover@v0.1.12"
+          }
+        ]
+      }
+    ],
+    "_sourceHash": "f33d018048016679f9c53f56eea09152013d4b03"
+  },
+  {
+    "slug": "publish",
+    "title": "Publish package",
+    "file": ".github/workflows/publish.yml",
+    "trigger": "push  ·  workflow_dispatch",
+    "description": "Publishes to the public npm registry on a version tag (v0.1.0, v0.2.0,\n...). Requires an NPM_TOKEN repo secret with publish rights — see\nREADME.md's \"Publishing\" section. The source repo can be private while\nthis still publishes a public package; the two are independent settings.\n\nNo --provenance: npm's provenance attestation requires the source repo\nbe public (it signs a claim back to a public CI run for anyone to verify)\n— this repo is currently private, so provenance was dropped rather than\nforcing a repo-visibility decision here. Re-add --provenance to the\nnpm publish line below if the repo is ever made public and provenance is\nwanted back.",
+    "jobs": [
+      {
+        "name": "publish",
+        "runsOn": "ubuntu-latest",
+        "steps": [
+          {
+            "name": "actions/checkout@v4",
+            "detail": "uses: actions/checkout@v4"
+          },
+          {
+            "name": "actions/setup-node@v4",
+            "detail": "uses: actions/setup-node@v4"
+          },
+          {
+            "name": "npm ci",
+            "detail": "run: npm ci"
+          },
+          {
+            "name": "npm run typecheck",
+            "detail": "run: npm run typecheck"
+          },
+          {
+            "name": "npm run build",
+            "detail": "run: npm run build"
+          },
+          {
+            "name": "npm publish --access public",
+            "detail": "run: npm publish --access public"
+          }
+        ]
+      }
+    ],
+    "_sourceHash": "55324aa09d09188a0e30668926692408f258f8da"
+  }
+]

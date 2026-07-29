@@ -1,0 +1,157 @@
+[
+  {
+    "slug": "pipeline-registry",
+    "title": "Pipeline Registry",
+    "summary": "One config file registers every pipeline as a skill, trigger pattern, execution strategy, and handler params — no code changes to add one.",
+    "order": 1,
+    "status": "stable",
+    "implements": {
+      "workflows": [],
+      "skills": [],
+      "dependencies": [
+        "yaml",
+        "zod"
+      ],
+      "integrations": []
+    },
+    "runWith": [
+      "Loaded at boot from the file named by REGISTRY_PATH; the matched entry drives every incoming label, mention, chat, or curl trigger."
+    ],
+    "tradeoffs": [
+      "A single flat registry shape with an untyped `params` bag keeps the engine handler-agnostic, at the cost of pushing all param validation into each handler's own schema."
+    ],
+    "notes": [
+      {
+        "kind": "important",
+        "body": "The registry file is private per-deployment data and is never bundled into the package — you supply its path yourself."
+      }
+    ],
+    "contentFile": "features/pipeline-registry.md",
+    "_sourceHash": "909c8362dfeb6050782ba62bf7742fa3778265b0"
+  },
+  {
+    "slug": "dev-ticket-pipeline",
+    "title": "Dev Ticket Pipeline",
+    "summary": "The one handler shipped by default — issue to plan, human approval, implement, PR, and a coverage/quality gate, run in the target repo's own Actions.",
+    "order": 2,
+    "status": "stable",
+    "implements": {
+      "workflows": [
+        "dev-pipeline-reusable"
+      ],
+      "skills": [],
+      "dependencies": [],
+      "integrations": [
+        "github-app",
+        "github-actions"
+      ]
+    },
+    "runWith": [
+      "Fired by GitHub issue labels and @mentions on a target repo, or via chat/curl through the handler's repository_dispatch path."
+    ],
+    "tradeoffs": [
+      "The actual CI work runs inside the target repo's own Actions via a reusable workflow, so the engine only dispatches and observes — it never opens PRs or runs gates itself."
+    ],
+    "notes": [
+      {
+        "kind": "note",
+        "body": "The handler only accepts the actions \"plan\" and \"implement\" and requires an execution strategy of kind github-actions."
+      }
+    ],
+    "contentFile": "features/dev-ticket-pipeline.md",
+    "_sourceHash": "2f409bc2bc418d9ea80da9cd09b15666caddf4ca"
+  },
+  {
+    "slug": "triggers",
+    "title": "Triggers",
+    "summary": "Four ways to invoke a registered pipeline — GitHub label, @mention comment, HTTP/curl request, or chat/MCP command.",
+    "order": 3,
+    "status": "stable",
+    "implements": {
+      "workflows": [],
+      "skills": [],
+      "dependencies": [
+        "express"
+      ],
+      "integrations": [
+        "github-app"
+      ]
+    },
+    "runWith": [
+      "Boot the engine with createServer(config, handlers) and POST to /trigger, /webhook/github, or /webhook/mcp."
+    ],
+    "tradeoffs": [
+      "Label and mention events fire the pipeline natively from each managed repo's own caller workflow, so the engine's /webhook/github endpoint only observes and logs them — it never re-dispatches, avoiding double-fires."
+    ],
+    "notes": [
+      {
+        "kind": "note",
+        "body": "Every trigger source resolves to the same registered pipeline via the registry, so a pipeline can be reachable by any combination of label, mention, HTTP, and chat without changing handler code."
+      }
+    ],
+    "contentFile": "features/triggers.md",
+    "_sourceHash": "83fa8d6f4720fd5767ee34cd2e635a9ce08e7b3b"
+  },
+  {
+    "slug": "mcp-integration",
+    "title": "MCP Integration",
+    "summary": "Exposes an MCP server so any chat/agent client can list and invoke registered pipelines as tools over Streamable HTTP.",
+    "order": 4,
+    "status": "stable",
+    "implements": {
+      "workflows": [],
+      "skills": [],
+      "dependencies": [
+        "@modelcontextprotocol/sdk"
+      ],
+      "integrations": [
+        "mcp"
+      ]
+    },
+    "runWith": [
+      "Mounted automatically by createServer at /mcp; point any MCP-capable chat client at that endpoint with the shared secret."
+    ],
+    "tradeoffs": [
+      "Every MCP tool call is forwarded to POST /webhook/mcp rather than executed in-process, so chat requests share one auth/logging/dispatch path with all other triggers at the cost of an extra local hop."
+    ],
+    "notes": [
+      {
+        "kind": "tip",
+        "body": "run_pipeline never changes when a new pipeline is registered — action and input are interpreted entirely by that pipeline's own handler."
+      }
+    ],
+    "contentFile": "features/mcp-integration.md",
+    "_sourceHash": "fdff85d082e10e2245a3038528ebf49f14ca072b"
+  },
+  {
+    "slug": "custom-handlers",
+    "title": "Custom Handlers & Library Use",
+    "summary": "Use the engine as a library — install the npm package, implement PipelineHandler, and register your handler beside the shipped dev-ticket-pipeline at boot.",
+    "order": 5,
+    "status": "stable",
+    "implements": {
+      "workflows": [
+        "publish"
+      ],
+      "skills": [],
+      "dependencies": [
+        "@heyitschloe/pipeline-orchestrator"
+      ],
+      "integrations": []
+    },
+    "runWith": [
+      "npm install @heyitschloe/pipeline-orchestrator, then import createServer in your own bootstrap file"
+    ],
+    "tradeoffs": [
+      "You own and maintain the bootstrap file, config wiring, and process lifecycle that the clone-and-run entrypoint would otherwise hand you."
+    ],
+    "notes": [
+      {
+        "kind": "tip",
+        "body": "createServer builds the Express app but never calls .listen() — your bootstrap decides when and how to start it."
+      }
+    ],
+    "contentFile": "features/custom-handlers.md",
+    "_sourceHash": "53e5053ceabeab0373f9079441a7ee76e909cfa9"
+  }
+]

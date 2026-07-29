@@ -1,0 +1,85 @@
+# wiki.config.yaml - configuration for the shared wiki generator
+# (agent-ops issue #286). This repo (the @heyitschloe/pipeline-orchestrator
+# engine) documents itself with the shared generator instead of its former
+# bespoke VitePress site: authored feature pages + its GitHub Actions
+# workflows + npm dependencies + external integrations + the README, with a
+# changelog. App-repo extractors (endpoints, app list, e2e tests, per-repo
+# automation, skills) stay disabled - the engine ships handlers, not skills,
+# and its HTTP surface is documented on the Triggers feature page.
+#
+# Feature/integration prose is authored (approach A) and committed under
+# docs/src/content/features/ and this file's integrations: block.
+
+site:
+  title: "pipeline-orchestrator"
+  description: "A generic, self-hosted, config-driven GitHub App pipeline engine: register any automation pipeline as config and write your own handlers — no shared hosted service."
+  theme:
+    accent: "#6366f1"
+    accentHover: "#4f46e5"
+    accentMuted: "rgba(99, 102, 241, 0.12)"
+  favicon: "/favicon.svg"
+  githubUrl: "https://github.com/HeyItsChloe/pipeline-orchestrator"
+
+extractors:
+  features:
+    enabled: true
+    dir: features
+
+  workflows:
+    enabled: true
+    glob:
+      - ".github/workflows/*.yml"
+    exclude: []
+
+  dependencies:
+    enabled: true
+    manifests:
+      - package.json
+
+  integrations:
+    enabled: true
+    items:
+      - slug: github-app
+        name: "GitHub App"
+        kind: github-app
+        summary: "The engine runs as a self-hosted GitHub App — it reads issues/labels/comments and dispatches pipeline runs as that App. Every deployment registers its own App."
+        auth: "GitHub App JWT exchanged for an installation token (App ID + private key + installation ID); incoming webhooks verified against the webhook secret."
+        notes:
+          - kind: note
+            body: "Auth lives in src/auth.ts and src/integrations/github.ts; there is no shared hosted instance — you register your own App."
+      - slug: github-actions
+        name: "GitHub Actions"
+        kind: ci
+        summary: "The shipped dev-ticket pipeline executes work by dispatching the target repo's own reusable workflow (dev-pipeline-reusable.yml) rather than running the work itself."
+      - slug: mcp
+        name: "Model Context Protocol (MCP)"
+        kind: protocol
+        summary: "The engine exposes an MCP server so a chat/agent client can list and invoke registered pipelines as tools."
+        auth: "Built on @modelcontextprotocol/sdk."
+
+  markdown:
+    enabled: true
+    sources:
+      - glob: "README.md"
+        navSection: "Guide"
+
+  changelog:
+    enabled: true
+    source: wiki-content/changelog.yaml
+
+  endpointsExpress:
+    enabled: false
+  endpointsKotlin:
+    enabled: false
+  skills:
+    enabled: false
+  automation:
+    enabled: false
+  tests:
+    enabled: false
+  appList:
+    enabled: false
+
+output:
+  dataDir: "src/data"
+  contentDir: "src/content"
